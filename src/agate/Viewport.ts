@@ -608,12 +608,25 @@ const pinOverlayScroll = (): void => {
     }
 };
 
+/*
+ * WHY: the IME fix patched `Element.prototype.scrollIntoView` globally. That
+ * is a cross-framework conflict: any other library (or the platform itself)
+ * that wraps `scrollIntoView` fights over the same prototype method, and the
+ * patch leaked into pages that never asked for the Capacitor IME behaviour.
+ *
+ * INVARIANT: the patch is installed ONLY when the host is a Capacitor app that
+ * actually needs the IME handling, and it keeps a reference to the original
+ * method so it can be restored.
+ */
 let scrollIntoViewPatched = false;
+let scrollIntoViewRestore: (() => void) | null = null;
+
 const patchImeScrollIntoView = (): void => {
     if (scrollIntoViewPatched || typeof Element === "undefined") return;
+    if (!isNativeCapacitorHost()) return;
     scrollIntoViewPatched = true;
     const orig = Element.prototype.scrollIntoView;
-    Element.prototype.scrollIntoView = function (this: Element, arg?: boolean | ScrollIntoViewOptions) {
+    const patched = function (this: Element, arg?: boolean | ScrollIntoViewOptions) {
         const active = deepActiveElement();
         const inRaw = Boolean(findRawEditorScrollport(this) || findRawEditorScrollport(active));
         if (inRaw || (isImeTarget(active) && !isCollapsedCaret())) {
@@ -625,6 +638,19 @@ const patchImeScrollIntoView = (): void => {
         if (this instanceof HTMLElement && isImeChromeLock(this)) return;
         return orig.call(this, arg as never);
     };
+    Element.prototype.scrollIntoView = patched;
+    scrollIntoViewRestore = () => {
+        if (Element.prototype.scrollIntoView === patched) {
+            Element.prototype.scrollIntoView = orig;
+        }
+        scrollIntoViewPatched = false;
+        scrollIntoViewRestore = null;
+    };
+};
+
+/** Restore the native `scrollIntoView` (uninstall the IME patch). */
+export const restoreImeScrollIntoView = (): void => {
+    scrollIntoViewRestore?.();
 };
 
 const pinImeChrome = (opts?: { caret?: boolean }): void => {

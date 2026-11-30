@@ -153,3 +153,4 @@ src/**/*.js.map
 !./dist/**
 !./dist/*
 !./dist/**/*
+.tmp-tests/
