@@ -42,7 +42,7 @@ export { __registeredCssProperties };
     const name = String(options?.name || "").trim();
     if (!name || __registeredCssProperties.has(name)) return;
     try {
-        CSS.registerProperty(options);
+        CSS?.registerProperty?.(options);
     } catch (e: any) {
         const maybeDuplicate = String(e?.name || "").toLowerCase() === "invalidmodificationerror";
         if (!maybeDuplicate) {

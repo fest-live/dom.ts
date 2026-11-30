@@ -47,7 +47,8 @@ export const makeRAFCycle = () => {
     };
     (async () => {
         while (!control?.canceled) { // @ts-ignore
-            await Promise.all((control?.rAFs?.values?.() ?? [])?.map?.((rAF) => Promise.try(rAF)?.catch?.(console.warn.bind(console)))); control.rAFs?.clear?.();
+            await Promise.allSettled((control?.rAFs?.values?.() ?? [])?.map?.((rAF) => Promise.try(rAF)?.catch?.(console.warn.bind(console)))); 
+            control.rAFs?.clear?.();
             if (typeof requestAnimationFrame != "undefined") {
                 await new Promise((res) => { control.last = requestAnimationFrame(res); });
             } else {
@@ -97,7 +98,7 @@ export const setIdleInterval = (cb, timeout = 1000, ...args)=>{
     runWhenIdle(async ()=>{
         if (!cb || (typeof cb != "function")) return;
         while (status.running) {
-            await Promise.all([ // @ts-ignore
+            await Promise.allSettled([ // @ts-ignore
                 Promise.try(cb, ...args),
                 new Promise((r)=>setTimeout(r, timeout))
             ]).catch?.(console.warn.bind(console));

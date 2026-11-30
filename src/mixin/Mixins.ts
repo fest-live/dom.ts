@@ -152,7 +152,7 @@ function requireDOM(): void {
 function report(error: unknown): void {
     const fn = globals.reportError;
     if (typeof fn === 'function') fn.call(globalThis, error);
-    else console.error(error);
+    else console.warn(error);
 }
 function safe<T>(callback: () => T): T | undefined {
     try { return callback(); } catch (error) { report(error); return undefined; }
@@ -426,7 +426,7 @@ export function registerMixin(name: string, mixin: Mixin): Mixin {
         throw new TypeError('Mixin must be an object.');
     }
     const existing = mixinRegistry.get(key); // @ts-ignore
-    if (existing && existing !== mixin) { console.error(`Mixin name already registered: ${key}`); return; };//throw new Error(`Mixin name already registered: ${key}`);
+    if (existing && existing !== mixin) { console.warn(`Mixin name already registered: ${key}`); return; };//throw new Error(`Mixin name already registered: ${key}`);
     const previousName = mixinNamespace.get(mixin);
     if (previousName && previousName !== key) throw new Error(`Mixin already named: ${previousName}`);
     mixinRegistry.set(key, mixin); mixinNamespace.set(mixin, key);
