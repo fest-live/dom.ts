@@ -653,6 +653,15 @@ export const restoreImeScrollIntoView = (): void => {
     scrollIntoViewRestore?.();
 };
 
+/**
+ * Whether the IME `scrollIntoView` patch is currently installed.
+ *
+ * WHY: a leaked patch changes `Element.prototype.scrollIntoView` for every
+ * framework on the page — the diagnostics module reports it and
+ * {@link restoreImeScrollIntoView} removes it.
+ */
+export const isImeScrollIntoViewPatched = (): boolean => scrollIntoViewPatched;
+
 const pinImeChrome = (opts?: { caret?: boolean }): void => {
     pinOverlayScroll();
     if (!opts?.caret) return;

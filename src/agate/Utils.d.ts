@@ -1,0 +1,41 @@
+export declare const getOffsetParent: (element: Element) => Element | null;
+export declare const getOffsetParentChain: (element: Element) => Element[];
+export declare const isNearlyIdentity: (matrix: DOMMatrix, epsilon?: number) => boolean;
+export declare const makeRAFCycle: () => any;
+export declare const RAFBehavior: (shed?: any) => (cb: any) => any;
+export interface InteractStatus {
+    pointerId?: number;
+}
+export declare const ROOT: HTMLElement | null;
+export declare const setAttributesIfNull: (element: any, attrs?: {}) => void[] | undefined;
+export declare const setAttributes: (element: any, attrs?: {}) => void[];
+export declare const throttleMap: Map<string, any>;
+export declare const setIdleInterval: (cb: any, timeout?: number, ...args: any[]) => () => void;
+export declare const borderBoxWidth: unique symbol, borderBoxHeight: unique symbol;
+export declare const contentBoxWidth: unique symbol, contentBoxHeight: unique symbol;
+export declare const onBorderObserve: WeakMap<HTMLElement, ResizeObserver>;
+export declare const onContentObserve: WeakMap<HTMLElement, ResizeObserver>;
+export declare const doContentObserve: (element: any, cb?: any) => void;
+export declare const doBorderObserve: (element: any, cb?: any) => void;
+export declare const url: (type: string, ...source: any[]) => string;
+export declare const html: (source: string, type?: DOMParserSupportedType) => HTMLTemplateElement | null;
+export declare const setChecked: (input: HTMLInputElement, value: boolean, ev?: any) => void;
+export declare const isValidParent: (parent: Node | null) => HTMLElement | null;
+export declare const indexOf: (element: Node | null, node: Node | null) => number;
+export declare const MATCH = "(-?[_a-zA-Z]+[_a-zA-Z0-9-]*)", REGEX: string;
+export declare const createElementVanilla: (selector: any) => HTMLElement | DocumentFragment;
+export declare const isElement: (el: any) => Node | null;
+export declare const includeSelf: (target: HTMLElement, selector: string) => Element | null;
+export declare const hasParent: (current: any, parent: any) => boolean | undefined;
+export declare const passiveOpts: {};
+export declare function addEvent(target: any, type: any, cb: any, opts?: any): any;
+export declare function removeEvent(target: any, type: any, cb: any, opts?: any): any;
+export declare const addEvents: (root: any, handlers: any) => any[];
+export declare const addEventsList: (el: any, events: any) => any[] | undefined;
+export declare const removeEvents: (root: any, handlers: any) => any[];
+export declare const getEventTarget: (ev: Event | any) => HTMLElement | Element | null;
+export declare const containsOrSelf: (a: any, b: any, ev?: Event) => boolean;
+export declare const MOCElement: (element: HTMLElement | null, selector: string, ev?: Event) => HTMLElement | null;
+export declare const MOC: (element: HTMLElement | null, selector: string) => boolean;
+export declare const isInFocus: (element: HTMLElement | null, selectorOrElement?: string | HTMLElement, dir?: "parent" | "child") => boolean;
+//# sourceMappingURL=Utils.d.ts.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"EventBus.d.ts","sourceRoot":"","sources":["../../src/legacy/EventBus.ts"],"names":[],"mappings":"AAAA,qBAAa,QAAQ;;;IAGjB,GAAG,CAAC,IAAI,KAAA,EAAE,EAAE,KAAA;IACZ,EAAE,CAAE,IAAI,KAAA,EAAE,EAAE,KAAA;IACZ,IAAI,CAAC,IAAI,KAAA,EAAE,IAAI,KAAK;CACvB;AAID,eAAO,MAAQ,YAAY,QAAO,QAAoD,CAAA;AACtF,eAAe,YAAY,CAAC"}
