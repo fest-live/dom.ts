@@ -541,7 +541,9 @@ const pinImeCaretInScrollport = (): void => {
     const overflow = rect.bottom - visibleBottom;
     if (overflow <= 1) return;
     const port = findImeScrollport(active) || findImeScrollport(document.activeElement);
-    if (port) port.scrollTop += overflow;
+    /* WHY: editors with a keyboard-scroll guard (CWSP-document raw/hex) own their
+     * scroll position; IME must not scroll them down to the caret. */
+    if (port && !port.hasAttribute("data-ime-scroll-guard")) port.scrollTop += overflow;
 };
 
 const pinVisualViewport = (): void => {
