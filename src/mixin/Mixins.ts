@@ -77,11 +77,11 @@
  */
 
 import { observeAttributeBySelector, observeBySelector } from './Observer';
-import { observeStyleTree } from '@fest-lib/style-lib';
+import { observeStyleTree, Cleanup } from '@fest-lib/style-lib';
 import { getStoresOfElement, namedStoreMaps } from './Store';
 import { boundBehaviors } from './Behavior';
 
-export type Cleanup = () => void;
+//export type Cleanup = () => void;
 export type Root = Document | DocumentFragment | Element;
 export type MixinSource = object | symbol;
 export interface Related {

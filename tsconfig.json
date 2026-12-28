@@ -1,7 +1,8 @@
 {
     "include": [
         "./src/**/*.ts",
-        "./test/**/*.ts"
+        "./test/**/*.ts",
+        "../style.ts/src/Geometry.ts"
     ],
     "exclude": [
         "./dist/**/*",

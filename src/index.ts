@@ -19,8 +19,8 @@ export * from "./decor/Animation";
 export * from "./decor/Shape";
 
 //
-export * from "./mixin/Observer";
 export * from "@fest-lib/style-lib";
+export * from "./mixin/Observer";
 export * from "./mixin/Behavior";
 export * from "./mixin/Mixins";
 export * from "./mixin/Store";
